@@ -98,8 +98,11 @@ local restored = vim.fn.maparg("o", "n", false, true)
 ok(restored.rhs == "k" and restored.desc == "orig-o", "'o' restored to the original mapping")
 
 -- Survives re-setup: enable/disable again, restore still intact.
-dm.mode.toggle()
-dm.mode.toggle()
+dm.mode.enable()
+ok(mode.is_active(), "enable() activates debug mode")
+dm.mode.enable()
+ok(mode.is_active(), "enable() keeps debug mode active")
+dm.mode.disable()
 restored = vim.fn.maparg("o", "n", false, true)
 ok(restored.rhs == "k" and restored.desc == "orig-o", "'o' still original after second enable/disable cycle")
 

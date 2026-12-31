@@ -1,0 +1,12 @@
+*debugmaster.txt*    Debug mode for |dap.txt|                *debugmaster.nvim*
+
+                                                            *debugmaster-mode*
+Set the keymap scheme before entering debug mode or looking up keys.
+>lua
+    local dm = require("debugmaster")
+    dm.cfg.keymaps = "gdb"
+    vim.keymap.set({ "n", "v" }, "<BS>", dm.mode.enable)
+    vim.keymap.set("n", "<Esc>", dm.mode.disable)
+<
+Calling dm.mode.enable() again keeps debug mode active. Use dm.mode.toggle()
+to enter and leave with the same key.
